@@ -1,0 +1,16 @@
+# 独立插件仓库：只忽略依赖、安装中间产物与本地产物
+node_modules/
+.pnpm-home/
+.pnpm-store/
+
+*.log
+*.tsbuildinfo
+coverage/
+
+.DS_Store
+Thumbs.db
+
+# 本地凭据 / 配置，绝不入库
+.env
+.env.*
+*.local.yml

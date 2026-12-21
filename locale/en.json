@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "MySQL query",
+    "description": "Read-only MySQL queries and opt-in SQL writes for DeepSeek Harness, with multiple connections, SSH tunnels, and a settings page. Writes stay disabled until both the global switch and a connection's writable switch are enabled. SQL text checks are not a permission boundary; use read-only accounts for production."
+  }
+}

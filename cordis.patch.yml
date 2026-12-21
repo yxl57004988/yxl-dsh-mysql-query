@@ -1,0 +1,51 @@
+# 组合包（bundle）的配置层。
+#
+# 当某个 profile 的 dsh.profile.bundles 里列出本包时，这个 patch 会被应用。
+# 行按【包名】引用插件，这样无论从 profile 还是从本地 checkout 安装，
+# Node 的模块解析都能找到 lib/index.js（package.json 的 main）。
+#
+# 覆盖注意：DSH 的 patch 是【整值替换】而不是深合并 —— 你在自己 profile 的
+# cordis.patch.yml 里按 id 覆盖下面这行时，必须重述每一个需要的键。
+#
+# ⚠️ 推荐什么都不配：连接在 设置 → MySQL 查询 里维护，保存后会自动写回
+#    profile 的 cordis.patch.yml，无需重启。下面只给组合层一个最小示例；
+#    留空等于没配。
+- insert:
+    - id: yxl-dsh-mysql-query
+      name: 'yxl-dsh-mysql-query'
+      config:
+        # 连接列表：留空则由 设置页 管理。
+        # 想用组合层固化连接时按这个形状写（密码建议用 passwordEnv）：
+        # connections:
+        #   - id: prod
+        #     name: 生产库（只读账号）
+        #     host: db.example.com
+        #     port: 3306
+        #     user: readonly
+        #     passwordEnv: DSH_MYSQL_PROD_PASSWORD
+        #     database: app
+        #     writable: false        # 生产连接永远 false
+        #     allowUnsafe: false
+        #     ssh:
+        #       enabled: true
+        #       host: jump.example.com
+        #       port: 22
+        #       user: deploy
+        #       privateKeyPath: ~/.ssh/id_ed25519
+        #   - id: dev
+        #     host: 127.0.0.1
+        #     user: dev
+        #     writable: true         # 只建议开发库打开
+        #     allowUnsafe: false     # 无 WHERE 仍拒绝
+        connections: []
+        defaultConnection: ''
+        # —— 写操作总闸（默认 false；只有它为 true 且连接 writable 才可用 mysql_execute）——
+        allowWrite: false
+        # —— 全局行为（连接里写 0 表示继承这里） ——
+        maxRows: 1000            # 单次返回行数上限，超出标记 truncated
+        inlineJsonMaxRows: 200   # 超过这么多行就不附 JSON 段
+        queryTimeoutMs: 30000    # 单次查询超时
+        connectionLimit: 4       # 每个连接的池大小
+        poolIdleTimeoutMs: 30000
+        allowInto: false         # 是否放行 SELECT ... INTO OUTFILE / @var
+        guardBypass: true        # 是否拦截 pwsh / bash 绕过本工具查库

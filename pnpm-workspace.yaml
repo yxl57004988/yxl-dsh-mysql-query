@@ -1,0 +1,6 @@
+# pnpm 12 默认 strictDepBuilds=true：未在 allowBuilds 里审核过的依赖构建脚本会让
+# install 以 ERR_PNPM_IGNORED_BUILDS 失败。cpu-features / ssh2 的原生构建不是必需，
+# 这里显式拒绝（而不是留作未审核）。
+allowBuilds:
+  cpu-features: false
+  ssh2: false

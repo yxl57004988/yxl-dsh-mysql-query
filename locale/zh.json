@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "MySQL 查询",
+    "description": "DeepSeek Harness 的 MySQL 只读查询与可选写操作：多连接、SSH 隧道和设置页。写操作默认关闭，需要同时打开全局开关和连接级可写开关。SQL 文本校验不是权限边界，生产库请使用只读账号。"
+  }
+}
