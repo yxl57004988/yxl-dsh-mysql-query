@@ -9,13 +9,19 @@
 当前仓库是 **DSH 0.2.x 线**：
 
 - 插件版本：`0.2.0`
-- 支持的 DSH：`>=0.2.0 <0.3.0`
+- 支持的 DSH：`>=0.2.1-rc.2 <0.3.0-0`
+- 已验证：`0.2.1-rc.2`（完整功能）、`0.2.2-rc.5`、`0.2.3-alpha.4`（插件加载与设置页）
+
+说明：
+
+- `0.2.0-rc.*` 不支持：该时期的 DSH 只检查 `peerDependencies`，会因 `@deepseek-ai/dsh-tools` 版本不匹配拒绝本插件。
+- 同一 0.2 线的其他预发布版本未逐个验证；安装时由 `engines.dsh` 做版本检查。
 
 DSH 0.3.x 的适配线后续在本仓库另行发布，使用 `v0.3.x` 标签；两条线不会混用，请按 DSH 版本选择对应的 tag 安装。
 
 ## 安装（GitHub，非 npm）
 
-本插件不发布到 npm，直接用 GitHub 标签安装。DSH 0.2.x 请安装 `v0.2.0`：
+本插件不发布到 npm，直接用 GitHub 标签安装。DSH 0.2.x 线请安装 `v0.2.0`（需满足上面的支持范围）：
 
 ```powershell
 dsh plugin --profile <profile> add "github:yxl57004988/yxl-dsh-mysql-query#v0.2.0"
