@@ -168,7 +168,7 @@ mysql2 pool ──TCP──> 127.0.0.1:<随机端口> ──ssh2 forwardOut─�
 
 ### SQL 策略
 
-- 只允许单条语句；多语句拒绝。
+- 只允许单条语句；多语句拒绝（需要多条时请拆成多次调用）。
 - 写白名单：`INSERT / UPDATE / DELETE / REPLACE / CREATE / ALTER / DROP / TRUNCATE / RENAME`。
 - 永久拒绝服务器/权限/文件级语句：`DROP DATABASE/SCHEMA`、`GRANT/REVOKE`、
   `SET GLOBAL/PERSIST`、`LOAD DATA`、`INTO OUTFILE/DUMPFILE`、`KILL`、`SHUTDOWN`、

@@ -364,6 +364,8 @@ describe('apply', () => {
 
     expect(registered.map((tool) => tool.name)).toEqual(['mysql_query', 'mysql_test_connection'])
     expect(registered[0]?.description).toContain('只读')
+    expect(registered[0]?.description).toContain('一条语句')
+    expect(registered[0]?.description).toContain('拆成多次调用')
     expect(listeners).toHaveLength(1)
   })
 
@@ -374,7 +376,9 @@ describe('apply', () => {
       connections: [{ id: 'dev', host: 'db', writable: true }],
     } as unknown as Parameters<typeof apply>[1])
     expect(registered.map((tool) => tool.name)).toContain('mysql_execute')
-    expect(registered.find((tool) => tool.name === 'mysql_execute')?.description).toContain('默认禁用')
+    const execute = registered.find((tool) => tool.name === 'mysql_execute')
+    expect(execute?.description).toContain('默认禁用')
+    expect(execute?.description).toContain('拆成多次调用')
   })
 
   it('guardBypass=false 时监听仍存在，但直接放行', async () => {
