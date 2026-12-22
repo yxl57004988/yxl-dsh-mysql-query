@@ -141,7 +141,7 @@ export interface PluginConfig {
 /**
  * 设置页拿到的活引用形状。
  *
- * DSH 0.2.x 的 Loader 对 `.volatile()` 字段保留引用，profile 里改了值也不重启
+ * DSH 0.3.x 的 Loader 对 `.volatile()` 字段保留引用，profile 里改了值也不重启
  * fiber；`apply` 收到的就是这一份，必须逐字段 `get()`。
  */
 export type LiveConfig = { [K in keyof PluginConfig]-?: { get(): PluginConfig[K] } }
