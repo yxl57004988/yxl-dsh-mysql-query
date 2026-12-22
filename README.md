@@ -4,6 +4,15 @@
 写操作走 `mysql_execute`（默认禁用，两级开关 + 高危审批）；禁止用 shell 绕过。
 支持**多连接**、**SSH 隧道**，并在 **设置 → MySQL 查询** 里配置——保存即生效，不用重启。
 
+## 按 DSH 版本选择标签（重要）
+
+| 你的 DSH 版本 | 插件版本 / 标签 | 安装命令 |
+|---|---|---|
+| 0.3.x | `0.3.0` / `v0.3.0` | `dsh plugin --profile <profile> add "github:yxl57004988/yxl-dsh-mysql-query#v0.3.0"` |
+| 0.2.x | `0.2.1` / `v0.2.1` | `dsh plugin --profile <profile> add "github:yxl57004988/yxl-dsh-mysql-query#v0.2.1"` |
+
+> 请按上表带上 `#v...` 标签；不带标签会安装默认分支，可能与你当前的 DSH 版本不匹配并被 `engines.dsh` 拒绝。
+
 ## 版本与兼容性
 
 当前仓库是 **DSH 0.3.x 线**：
