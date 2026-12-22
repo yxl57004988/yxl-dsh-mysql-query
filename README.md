@@ -8,7 +8,7 @@
 
 当前仓库是 **DSH 0.2.x 线**：
 
-- 插件版本：`0.2.0`
+- 插件版本：`0.2.1`
 - 支持的 DSH：`>=0.2.1-rc.2 <0.3.0-0`
 - 已验证：`0.2.1-rc.2`（完整功能）、`0.2.2-rc.5`、`0.2.3-alpha.4`（插件加载与设置页）
 
@@ -21,10 +21,10 @@ DSH 0.3.x 的适配线后续在本仓库另行发布，使用 `v0.3.x` 标签；
 
 ## 安装（GitHub，非 npm）
 
-本插件不发布到 npm，直接用 GitHub 标签安装。DSH 0.2.x 线请安装 `v0.2.0`（需满足上面的支持范围）：
+本插件不发布到 npm，直接用 GitHub 标签安装。DSH 0.2.x 线请安装 `v0.2.1`（需满足上面的支持范围）：
 
 ```powershell
-dsh plugin --profile <profile> add "github:yxl57004988/yxl-dsh-mysql-query#v0.2.0"
+dsh plugin --profile <profile> add "github:yxl57004988/yxl-dsh-mysql-query#v0.2.1"
 ```
 
 也可以固定到完整 commit（便于复现）：

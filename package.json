@@ -1,6 +1,6 @@
 {
   "name": "yxl-dsh-mysql-query",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "MySQL 查询/写操作工具：多连接 + SSH 隧道 + 设置页；mysql_query 永远只读，mysql_execute 默认禁用并需两级开关 + 高危审批",
   "license": "MIT",
